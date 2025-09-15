@@ -1,5 +1,5 @@
 import Message from '../models/message.model.js';
-import { getAIResponse, getFallbackResponse } from '../utils/openai.js';
+import { getFallbackResponse } from '../utils/openai.js';
 
 export const sendMessage = async (req, res) => {
   try {
@@ -18,11 +18,8 @@ export const sendMessage = async (req, res) => {
     });
     await userMessage.save();
 
-    // Get AI response, fallback to FAQ if needed
-    let botResponseText = await getAIResponse(text.trim());
-    if (!botResponseText) {
-      botResponseText = getFallbackResponse(text.trim());
-    }
+    // Get FAQ response
+    const botResponseText = getFallbackResponse(text.trim());
 
     // Save bot message
     const botMessage = new Message({
