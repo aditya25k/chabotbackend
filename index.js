@@ -2,28 +2,31 @@ import express from 'express';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import cors from 'cors';
-const app = express()
+
+const app = express();
 dotenv.config();
 
-import chatbotRoute from './routes/chatbot.route.js'
-const port = process.env.PORT ;
-//database connection
+import chatbotRoute from './routes/chatbot.route.js';
+import authRoute from './routes/auth.route.js';
 
+const port = process.env.PORT || 5000;
+
+// Database connection
 app.use(express.json());
 mongoose.connect(process.env.MONGO_URI)
-.then(() => {
+  .then(() => {
     console.log('✅ Database Connected Successfully');
-    
-})
-.catch(err => {
+  })
+  .catch(err => {
     console.error('❌ Database Connection Failed:', err);
+  });
 
-});
 app.use(cors());
-//route middleware
-app.use("/bot/v1/",chatbotRoute);
 
+// Route middleware
+app.use("/bot/v1/", chatbotRoute);
+app.use("/auth/", authRoute);
 
 app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
-})
+  console.log(`Server listening on port ${port}`);
+});
